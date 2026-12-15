@@ -22,11 +22,13 @@ app.get("/", (req, res) => {
 const reservationRoutes = require("./routes/reservation.routes");
 app.use("/api/reservations", reservationRoutes);
 
+const authRoutes = require("./routes/auth.routes");
+app.use("/api/auth", authRoutes);
+
 // 7. Gestor de errores: aquí llegan todos los next(error)
 app.use((error, req, res, next) => {
   console.error("Error:", error.message);
 
-  // Errores de validación de Mongoose (por ejemplo, falta el nombre)
   if (error.name === "ValidationError") {
     return res.status(400).json({ message: error.message });
   }
