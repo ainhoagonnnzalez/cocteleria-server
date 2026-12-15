@@ -28,6 +28,9 @@ app.use("/api/auth", authRoutes);
 const cocktailRoutes = require("./routes/cocktail.routes");
 app.use("/api/cocktails", cocktailRoutes);
 
+const userRoutes = require("./routes/user.routes");
+app.use("/api/users", userRoutes);
+
 // 7. Gestor de errores: aquí llegan todos los next(error)
 app.use((error, req, res, next) => {
   console.error("Error:", error.message);

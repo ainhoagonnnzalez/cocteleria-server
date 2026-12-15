@@ -1,6 +1,7 @@
 const router = require("express").Router();
 const Reservation = require("../models/Reservation.model");
 const { isAuthenticated } = require("../middleware/jwt.middleware");
+const { emailReservaRecibida, emailCambioEstado } = require("../utils/email");
 
 // Configuración del bar
 const HORAS_DISPONIBLES = [
@@ -78,13 +79,15 @@ router.post("/", async (req, res, next) => {
       name, email, phone, date, time, guests, notes,
     });
 
+    // Enviamos el email de "reserva recibida"
+    emailReservaRecibida(nuevaReserva);
     res.status(201).json(nuevaReserva);
   } catch (error) {
     next(error);
   }
 });
 
-// ============ RUTAS PRIVADAS (panel del bar) ============
+// RUTAS PRIVADAS (panel del bar)
 
 // GET /api/reservations → el bar ve las reservas (todas, o las de un día con ?date=...)
 router.get("/", isAuthenticated, async (req, res, next) => {
@@ -128,6 +131,8 @@ router.patch("/:id/status", isAuthenticated, async (req, res, next) => {
       return res.status(404).json({ message: "Reserva no encontrada" });
     }
 
+    // Enviamos el email de "confirmada" o "cancelada"
+    emailCambioEstado(reservaActualizada);
     res.json(reservaActualizada);
   } catch (error) {
     next(error);
