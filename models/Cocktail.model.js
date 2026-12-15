@@ -41,4 +41,4 @@ const cocktailSchema = new Schema(
 
 const Cocktail = model("Cocktail", cocktailSchema);
 
-module.exports = Cocktail;s
+module.exports = Cocktail;
