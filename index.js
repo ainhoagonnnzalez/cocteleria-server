@@ -29,10 +29,17 @@ app.use("/api/auth", authRoutes);
 app.use((error, req, res, next) => {
   console.error("Error:", error.message);
 
+  // Faltan datos o no cumplen las reglas del modelo (por ejemplo, falta el nombre)
   if (error.name === "ValidationError") {
     return res.status(400).json({ message: error.message });
   }
 
+  // El id de la URL no tiene el formato de MongoDB (por ejemplo, "EL_ID")
+  if (error.name === "CastError") {
+    return res.status(400).json({ message: "Id no válido" });
+  }
+
+  // Cualquier otro error: es culpa del servidor
   res.status(500).json({ message: "Error interno del servidor" });
 });
 
