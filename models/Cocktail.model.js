@@ -20,11 +20,12 @@ const cocktailSchema = new Schema(
       required: [true, "El precio es obligatorio"],
       min: [0, "El precio no puede ser negativo"],
     },
-    category: {
+      category: {
       type: String,
-      // Las secciones de la carta: una por década, más los sin alcohol
-      enum: ["70s", "80s", "90s", "2000s", "sin alcohol"],
+      // Los tipos de cóctel de la carta
+      enum: ["clásicos", "de autor", "aperitivos", "sin alcohol"],
       required: [true, "La categoría es obligatoria"],
+    
     },
     image: {
       type: String,
