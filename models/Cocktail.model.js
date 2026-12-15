@@ -1,6 +1,5 @@
 const { Schema, model } = require("mongoose");
 
-// Molde de un cóctel de la carta
 const cocktailSchema = new Schema(
   {
     name: {
@@ -9,11 +8,11 @@ const cocktailSchema = new Schema(
       trim: true,
     },
     description: {
-      type: String, // la historia o descripción del cóctel
+      type: String,
       trim: true,
     },
     ingredients: {
-      type: [String], // una lista de textos: ["Ginebra", "Limón", "Azúcar"]
+      type: [String],
       default: [],
     },
     price: {
@@ -23,14 +22,15 @@ const cocktailSchema = new Schema(
     },
     category: {
       type: String,
-      enum: ["clásicos", "de la casa", "sin alcohol"], // las secciones de la carta
-      default: "clásicos",
+      // Las secciones de la carta: una por década, más los sin alcohol
+      enum: ["70s", "80s", "90s", "2000s", "sin alcohol"],
+      required: [true, "La categoría es obligatoria"],
     },
     image: {
-      type: String, // la URL de la foto del cóctel
+      type: String,
     },
     available: {
-      type: Boolean, // false = no se muestra en la carta (por ejemplo, si se acaba un ingrediente)
+      type: Boolean,
       default: true,
     },
   },

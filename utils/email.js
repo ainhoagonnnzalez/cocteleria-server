@@ -1,7 +1,7 @@
 const nodemailer = require("nodemailer");
 
 // Nombre provisional del bar (lo cambiaremos cuando lo decidas)
-const NOMBRE_BAR = "La Coctelería";
+const NOMBRE_BAR = "The Midnight Lounge";
 
 // 1. El "cartero": la conexión con Gmail usando los datos del .env
 const transporter = nodemailer.createTransport({
