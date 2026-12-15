@@ -1,0 +1,52 @@
+// 1. Cargamos las variables del archivo .env
+require("dotenv").config();
+
+// 2. Importamos las librerías
+const express = require("express");
+const cors = require("cors");
+const mongoose = require("mongoose");
+
+// 3. Creamos la aplicación de Express
+const app = express();
+
+// 4. Middlewares: se ejecutan en todas las peticiones antes de llegar a las rutas
+app.use(cors());
+app.use(express.json());
+
+// 5. Ruta de prueba
+app.get("/", (req, res) => {
+  res.json({ message: "Servidor de la coctelería funcionando" });
+});
+
+// 6. Rutas de la API
+const reservationRoutes = require("./routes/reservation.routes");
+app.use("/api/reservations", reservationRoutes);
+
+// 7. Gestor de errores: aquí llegan todos los next(error)
+app.use((error, req, res, next) => {
+  console.error("Error:", error.message);
+
+  // Errores de validación de Mongoose (por ejemplo, falta el nombre)
+  if (error.name === "ValidationError") {
+    return res.status(400).json({ message: error.message });
+  }
+
+  res.status(500).json({ message: "Error interno del servidor" });
+});
+
+// 8. Conectamos con MongoDB
+mongoose
+  .connect(process.env.MONGODB_URI)
+  .then((x) => {
+    console.log(`Conectado a MongoDB. Base de datos: "${x.connections[0].name}"`);
+  })
+  .catch((error) => {
+    console.error("Error al conectar con MongoDB:", error.message);
+  });
+
+// 9. Ponemos el servidor a escuchar
+const PORT = process.env.PORT || 5005;
+
+app.listen(PORT, () => {
+  console.log(`Servidor escuchando en http://localhost:${PORT}`);
+});
