@@ -54,6 +54,14 @@ const cocteles = [
     category: "clásicos",
     image: "/images/cocteles/penicillin.jpg",
   },
+  {
+    name: "Dry Martini",
+    description: "Ginebra, un toque de vermut seco y piel de limón. Elegancia sin adornos.",
+    ingredients: ["Ginebra", "Vermut seco", "Piel de limón"],
+    price: 12,
+    category: "clásicos",
+    image: "/images/cocteles/martini.jpg",
+  },
 
   // ===== DE AUTOR =====
   {
