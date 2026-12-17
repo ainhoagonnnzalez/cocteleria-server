@@ -8,6 +8,12 @@ const { isAuthenticated } = require("../middleware/jwt.middleware");
 router.get("/", async (req, res, next) => {
   try {
     const cocteles = await Cocktail.find({ available: true }).sort({ category: 1, name: 1 });
+
+    // Caché: Vercel guarda esta respuesta 60 segundos y se la da al siguiente visitante
+    // sin preguntar a la base de datos. Si cambias la carta en el panel,
+    // la web pública tarda como mucho un minuto en enterarse.
+    res.set("Cache-Control", "public, s-maxage=60, stale-while-revalidate=300");
+
     res.json(cocteles);
   } catch (error) {
     next(error);

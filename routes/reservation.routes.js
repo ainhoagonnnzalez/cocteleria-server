@@ -37,18 +37,27 @@ router.get("/availability", async (req, res, next) => {
       return res.status(400).json({ message: "Faltan la fecha o el número de personas" });
     }
 
-    const disponibilidad = [];
+    // UNA sola consulta: todas las reservas de ese día (menos las canceladas).
+    // Antes hacíamos una consulta por cada hora (10 viajes a la base de datos).
+    const reservasDelDia = await Reservation.find({
+      date: new Date(date),
+      status: { $ne: "cancelada" },
+    });
 
-    for (const time of HORAS_DISPONIBLES) {
-      const personasReservadas = await contarPersonas(date, time);
+    // Para cada hora, sumamos las personas de las reservas de esa hora
+    const disponibilidad = HORAS_DISPONIBLES.map((time) => {
+      const personasReservadas = reservasDelDia
+        .filter((reserva) => reserva.time === time)
+        .reduce((total, reserva) => total + reserva.guests, 0);
+
       const sitiosLibres = AFORO_POR_TURNO - personasReservadas;
 
-      disponibilidad.push({
+      return {
         time: time,
         available: sitiosLibres >= Number(guests),
         freeSeats: sitiosLibres,
-      });
-    }
+      };
+    });
 
     res.json(disponibilidad);
   } catch (error) {
